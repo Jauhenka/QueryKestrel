@@ -1,0 +1,13 @@
+# CPU chessboard recognition and bird detection; pretrained weights are fetched separately and verified.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu; sys_platform == "linux" or sys_platform == "win32"
+torchvision==0.21.0+cpu; sys_platform == "linux" or sys_platform == "win32"
+torch==2.6.0; sys_platform == "darwin"
+torchvision==0.21.0; sys_platform == "darwin"
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+scikit-image>=0.25,<0.27
+opencv-python-headless>=4.10,<5
+pyfastnoiselite>=0.0.7,<0.1
+tqdm>=4,<5
+fonttools>=4,<5

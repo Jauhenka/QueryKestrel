@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "querykestrel"
+version = "2.6.1"
+description = "A tool-using research agent for questions and local attachments"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dynamic = ["dependencies"]
+
+[project.scripts]
+querykestrel = "querykestrel.__main__:main"
+
+[project.optional-dependencies]
+browser = ["playwright>=1.50,<2"]
+tracing = ["langfuse>=5,<6"]
+
+[tool.setuptools]
+packages = ["querykestrel"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+querykestrel = [
+    "vendor/chess_diagram_to_fen/*.py",
+    "vendor/chess_diagram_to_fen/LICENSE",
+    "vendor/chess_diagram_to_fen/UPSTREAM.md",
+    "vendor/chess_diagram_to_fen/resources/pieces/.gitkeep",
+    "vendor/chess_diagram_to_fen/src/*.py",
+    "vendor/chess_diagram_to_fen/src/*/*.py",
+]
